@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Obscurity - Painel do Mestre</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-body">
+  <canvas id="bgCanvas"></canvas>
+
+  <header class="header">
+    <h1>⚜️ Painel do Mestre ⚜️</h1>
+    <p>Controle absoluto sobre as fichas</p>
+    <button id="logoutBtn" onclick="logout()">Sair</button>
+  </header>
+
+  <main class="ficha-container">
+    <section class="card">
+      <h2>Jogadores e Fichas</h2>
+      <div id="adminFichasContainer">
+        <p>Carregando fichas...</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const API_URL = "https://the-obscurity-api.onrender.com";
+    const token = localStorage.getItem("token");
+    const role = localStorage.getItem("role");
+
+    if (!token || role !== "admin") {
+      alert("Acesso negado! Somente o Mestre pode entrar aqui.");
+      window.location.href = "index.html";
+    }
+
+    async function carregarFichas() {
+      const container = document.getElementById("adminFichasContainer");
+
+      try {
+        const response = await fetch(`${API_URL}/api/all`, {
+          headers: { Authorization: "Bearer " + token }
+        });
+        const data = await response.json();
+
+        if (!response.ok) throw new Error(data.message);
+
+        container.innerHTML = "";
+
+        data.forEach(user => {
+          const div = document.createElement("div");
+          div.className = "admin-card";
+
+          div.innerHTML = `
+            <h3>${user.username} (${user.role})</h3>
+            <textarea id="ficha_${user.username}" rows="10">${JSON.stringify(user.ficha, null, 2)}</textarea>
+            <div class="admin-buttons">
+              <button onclick="salvarFichaAdmin('${user.username}')">💾 Salvar</button>
+              <button onclick="excluirFicha('${user.username}')">🗑️ Excluir</button>
+            </div>
+          `;
+
+          container.appendChild(div);
+        });
+      } catch (err) {
+        container.innerHTML = `<p class="error">Erro: ${err.message}</p>`;
+      }
+    }
+
+    async function salvarFichaAdmin(username) {
+      const textArea = document.getElementById(`ficha_${username}`);
+      const novaFicha = JSON.parse(textArea.value);
+
+      try {
+        const response = await fetch(`${API_URL}/api/edit/${username}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+          },
+          body: JSON.stringify(novaFicha)
+        });
+
+        const data = await response.json();
+        alert(data.message || "Ficha atualizada com sucesso!");
+      } catch (err) {
+        alert("Erro ao salvar ficha: " + err.message);
+      }
+    }
+
+    async function excluirFicha(username) {
+      if (!confirm(`Tem certeza que deseja excluir ${username}?`)) return;
+
+      try {
+        const response = await fetch(`${API_URL}/api/edit/${username}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+          },
+          body: JSON.stringify({})
+        });
+        const data = await response.json();
+        alert(`Ficha de ${username} apagada!`);
+        carregarFichas();
+      } catch (err) {
+        alert("Erro ao excluir ficha: " + err.message);
+      }
+    }
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "index.html";
+    }
+
+    carregarFichas();
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

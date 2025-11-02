@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Cinzel:wght@500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle at center, #0a0612 0%, #05030a 100%);
+  color: #e0e0ff;
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+canvas#bgCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+h1, h2, h3 {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+  color: #d1bfff;
+  text-shadow: 0 0 15px #6a0dad88;
+}
+
+h1 {
+  font-size: 2.5em;
+}
+
+h2 {
+  font-size: 1.6em;
+  margin-bottom: 10px;
+}
+
+p, label, input, textarea, button {
+  font-family: 'Cormorant Garamond', serif;
+}
+.login-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-container {
+  background: rgba(20, 10, 40, 0.8);
+  border: 1px solid #4a2b78;
+  border-radius: 15px;
+  padding: 40px;
+  text-align: center;
+  width: 350px;
+  box-shadow: 0 0 30px #6a0dad55;
+  animation: fadeIn 1.5s ease;
+}
+
+.login-container h1 {
+  color: #bca7ff;
+  text-shadow: 0 0 15px #7f00ff77;
+}
+
+.subtitle {
+  color: #a8a8ff;
+  margin-bottom: 15px;
+}
+
+input {
+  width: 90%;
+  padding: 10px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 5px;
+  background: rgba(50, 30, 80, 0.8);
+  color: #fff;
+  transition: 0.3s;
+}
+
+input:focus {
+  outline: 2px solid #8f5fff;
+  box-shadow: 0 0 10px #8f5fff88;
+}
+
+button {
+  background: linear-gradient(45deg, #5e00d8, #8b00ff);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 18px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 1em;
+  transition: 0.3s;
+}
+
+button:hover {
+  box-shadow: 0 0 20px #8b00ff77;
+  transform: scale(1.03);
+}
+
+.small-text {
+  margin-top: 10px;
+  color: #aaaaff;
+}
+
+a {
+  color: #cbb7ff;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.ficha-body, .admin-body {
+  padding-top: 20px;
+  animation: fadeIn 1.2s ease;
+}
+
+.header {
+  text-align: center;
+  background: rgba(15, 10, 30, 0.8);
+  padding: 15px;
+  border-bottom: 1px solid #3a2a5a;
+  box-shadow: 0 0 15px #4a00ff44;
+}
+
+.ficha-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px;
+}
+
+.card {
+  background: rgba(25, 15, 50, 0.8);
+  border: 1px solid #3a2a5a;
+  border-radius: 12px;
+  padding: 20px;
+  width: 85%;
+  max-width: 900px;
+  margin: 12px 0;
+  box-shadow: 0 0 25px #2b006655;
+  transition: 0.3s;
+}
+
+.card:hover {
+  box-shadow: 0 0 35px #7f00ff55;
+}
+
+textarea, input {
+  width: 100%;
+  background: rgba(35, 20, 60, 0.8);
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  margin: 5px 0;
+  padding: 8px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+}
+.dice-buttons button {
+  margin: 4px;
+}
+
+#diceLog {
+  background: rgba(30, 20, 50, 0.7);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #3a2a5a;
+  margin-top: 15px;
+  max-height: 250px;
+  overflow-y: auto;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+#diceContainer {
+  margin: 20px auto;
+  width: 120px;
+  height: 120px;
+  position: relative;
+  perspective: 800px;
+}
+
+#dice {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform 2s ease-out;
+}
+
+#dice::before {
+  content: "🎲";
+  font-size: 80px;
+  color: #bca7ff;
+  text-shadow: 0 0 25px #8b00ffaa;
+  display: block;
+  text-align: center;
+  line-height: 120px;
+}
+
+.admin-card {
+  background: rgba(35, 20, 70, 0.8);
+  border: 1px solid #523b7a;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.admin-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.error {
+  color: #ff7777;
+  font-weight: bold;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ficha - The Obscurity</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body class="ficha-body">
+  <canvas id="bgCanvas"></canvas>
+
+  <header class="header">
+    <h1>Ficha - The Obscurity</h1>
+    <p id="playerName"></p>
+    <button id="logoutBtn">Sair</button>
+  </header>
+
+  <main class="ficha-container">
+    <section class="card">
+      <h2>Identidade</h2>
+      <div class="grid-2">
+        <label>Nome: <input id="nome"></label>
+        <label>Idade: <input id="idade"></label>
+        <label>Origem Social: <input id="origem"></label>
+        <label>Classe: <input id="classe"></label>
+        <label>Classe Acadêmica: <input id="academica"></label>
+      </div>
+      <label>Personalidade:</label><textarea id="personalidade"></textarea>
+      <label>História:</label><textarea id="historia"></textarea>
+      <label>Objetivo Pessoal:</label><textarea id="objetivo"></textarea>
+    </section>
+
+    <section class="card">
+      <h2>Status Atual</h2>
+      <div class="status-grid">
+        <div><label>PV:</label><input id="pv_atual" placeholder="Atual"> / <input id="pv_total" placeholder="Total"></div>
+        <div><label>PS:</label><input id="ps_atual" placeholder="Atual"> / <input id="ps_total" placeholder="Total"></div>
+        <div><label>PM:</label><input id="pm_atual" placeholder="Atual"> / <input id="pm_total" placeholder="Total"></div>
+        <div><label>PE:</label><input id="pe_atual" placeholder="Atual"> / <input id="pe_total" placeholder="Total"></div>
+      </div>
+      <label>Círculo Mágico:</label><input id="circulo_magico">
+      <label>Domínio Elemental:</label><input id="dominio_elemental">
+      <label>Tipo de Aura:</label><input id="aura">
+    </section>
+    <section class="card">
+      <h2>Atributos Base</h2>
+      <div class="atributos-grid">
+        <div><label>FOR:</label><input type="number" id="for"> <span id="forMod"></span></div>
+        <div><label>DES:</label><input type="number" id="des"> <span id="desMod"></span></div>
+        <div><label>CON:</label><input type="number" id="con"> <span id="conMod"></span></div>
+        <div><label>INT:</label><input type="number" id="int"> <span id="intMod"></span></div>
+        <div><label>SAB:</label><input type="number" id="sab"> <span id="sabMod"></span></div>
+        <div><label>CAR:</label><input type="number" id="car"> <span id="carMod"></span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Perícias</h2>
+      <div id="periciasContainer"></div>
+    </section>
+    <section class="card">
+      <h2>Equipamentos e Habilidades</h2>
+      <label>Armas e Dano:</label><textarea id="armas"></textarea>
+      <label>Armadura e Bônus:</label><textarea id="armadura"></textarea>
+      <label>Itens Gerais:</label><textarea id="itens"></textarea>
+      <label>Artefatos Especiais:</label><textarea id="artefatos"></textarea>
+      <label>Habilidades e Talentos:</label><textarea id="habilidades"></textarea>
+    </section>
+    <section class="card">
+      <h2>🎲 Rolagem de Dados</h2>
+      <div class="dice-controls">
+        <input id="diceInput" placeholder="Ex: 1d20+3">
+        <button onclick="rolarCustom()">Rolar</button>
+      </div>
+      <div class="dice-buttons">
+        <button onclick="rolarRapido(4)">d4</button>
+        <button onclick="rolarRapido(6)">d6</button>
+        <button onclick="rolarRapido(8)">d8</button>
+        <button onclick="rolarRapido(10)">d10</button>
+        <button onclick="rolarRapido(12)">d12</button>
+        <button onclick="rolarRapido(20)">d20</button>
+      </div>
+      <div id="diceLog"></div>
+
+      <!-- Dado 3D -->
+      <div id="diceContainer">
+        <div id="dice"></div>
+        <audio id="diceSound" src="dice_roll.mp3"></audio>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <button onclick="salvarFicha()">💾 Salvar Ficha</button>
+    <button onclick="carregarFicha()">📂 Carregar Ficha</button>
+    <p>Conectado a: https://the-obscurity-api.onrender.com</p>
+  </footer>
+
+  <script src="three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
